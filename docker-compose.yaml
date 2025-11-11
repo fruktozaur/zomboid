@@ -1,0 +1,20 @@
+services:
+  zomboid-server:
+    build: ./image
+    restart: unless-stopped
+    volumes:
+      - zomboid-data:/zomboid
+    ports:
+      - "8766:8766/udp"
+      - "8766:8766/tcp"
+      - "8767:8767/udp"
+      - "8767:8767/tcp"
+      - "16261:16261/udp"
+      - "16261-16261/tcp"
+      - "16262:16262/udp"      
+      - "16262-16262/tcp"
+      - "27015:27015/tcp"
+    env_file: 
+    - .env
+volumes:
+  zomboid-data: {}
